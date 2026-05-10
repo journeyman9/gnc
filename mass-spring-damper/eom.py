@@ -1,11 +1,11 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-m = 3 # [kg]
-k = 2 # [N/m]
-c = 0.1 # [N-s/m]
+m = 1 # [kg]
+k = 1 # [N/m]
+c = 0.5 # [N-s/m]
 F = 4
-dt = 1
+dt = 0.01
 t_final = 100.0
 t = np.linspace(0.0, t_final, int(t_final / dt) + 1)
 x_hist = np.zeros((len(t), 2)) # [x, xdot]
@@ -43,6 +43,14 @@ def main():
         
     print(x_hist)
     print("Simulation finished!")
+    
+    plt.plot(t, x_hist[:, 0], label='x')
+    plt.plot(t, x_hist[:, 1], label='xdot')
+    plt.xlabel('Time [s]')
+    plt.ylabel('State')
+    plt.legend()
+    plt.show()
+
 
 if __name__ == "__main__":
     main()
